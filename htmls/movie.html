@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Movie Explorer</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: Arial, sans-serif;
+			}
+
+			body {
+				background-color: #0d1117;
+				color: #fff;
+				min-height: 100vh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+
+			header {
+				z-index: 100;
+				position: fixed;
+				width: 100vw;
+				background-color: #161b22;
+				width: 100%;
+				padding: 20px;
+				text-align: center;
+				font-size: 1.8em;
+				font-weight: bold;
+				color: #00bcd4;
+				box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+			}
+
+			.search-bar {
+				margin: 25px 0;
+				width: 80%;
+				max-width: 500px;
+			}
+
+			.search-bar input {
+				width: 100%;
+				padding: 12px 15px;
+				border-radius: 8px;
+				border: none;
+				font-size: 16px;
+				outline: none;
+			}
+
+			main {
+				width: 90%;
+				max-width: 1200px;
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+				gap: 20px;
+				justify-content: center;
+			}
+
+			.movie-card {
+				cursor: pointer;
+				width: 200px;
+				background-color: #161b22;
+				border-radius: 10px;
+				overflow: hidden;
+				box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+				transition: transform 0.2s ease;
+			}
+			.movie-card:hover {
+				transform: scale(1.05);
+			}
+
+			.poster {
+				width: 100%;
+				height: 270px;
+				background-color: #333;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+				color: #aaa;
+			}
+			.poster img {
+				width: 100%;
+				height: 100%;
+			}
+			.movie-info {
+				padding: 10px;
+				text-align: center;
+			}
+
+			.movie-info h3 {
+				font-size: 1em;
+				margin-bottom: 5px;
+				color: #fff;
+			}
+
+			.movie-info p {
+				font-size: 0.9em;
+				color: #ccc;
+			}
+
+			footer {
+				margin-top: auto;
+				padding: 15px;
+				background-color: #161b22;
+				width: 100%;
+				text-align: center;
+				font-size: 0.9em;
+				color: #888;
+			}
+			#movieContainer {
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				animation: pageView 2s ease-out;
+			}
+			.show-widget {
+				display: none;
+				justify-content: center;
+				align-items: center;
+				height: 100px;
+				gap: 30px;
+			}
+			.view {
+				height: 25px;
+				width: 25px;
+				border-radius: 50%;
+				animation: spin 1.5s infinite ease-in-out;
+			}
+			.dot1 {
+				background-color: #ff1744;
+				animation-duration: 1.5s;
+			}
+			.dot2 {
+				background-color: #fff;
+				animation-duration: 1.8s;
+			}
+			.dot3 {
+				background-color: #2979ff;
+				animation-duration: 2.1s;
+			}
+			@keyframes pageView {
+				0% {
+					opacity: 0;
+				}
+				100% {
+					opacity: 1;
+				}
+			}
+			/* these consecutive selectors are for the loader(spin and fadeIn) */
+			@keyframes spin {
+				0%,
+				100% {
+					transform: scale(1);
+					opacity: 0.7;
+				}
+				50% {
+					transform: scale(1.4);
+					opacity: 1;
+				}
+			}
+
+			@keyframes fadeIn {
+				from {
+					opacity: 0;
+				}
+				to {
+					opacity: 1;
+				}
+			}
+			iframe {
+				display: none;
+				width: 100vw;
+				height: 90vh;
+			}
+			#detail {
+				font-size: 18px;
+			}
+			.main-content {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				width: 100vw;
+				position: absolute;
+				top: 100px;
+			}
+			/* media responsiveness */
+			@media (max-width: 768px) {
+				header {
+					font-size: 1.4rem;
+				}
+			}
+			@media (max-width: 480px) {
+				header {
+					font-size: 1rem;
+				}
+				.movie-info h3 {
+					font-size: 13px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="header">🎬 Movie Explorer</header>
+
+		<div class="main-content">
+			<div class="search-bar">
+				<input type="text" placeholder="Search for a movie..." id="js-search" />
+			</div>
+			<div class="show-widget">
+				<div class="view dot1"></div>
+				<div class="view dot2"></div>
+				<div class="view dot3"></div>
+			</div>
+			<main id="movieContainer">
+				<iframe src="" frameborder="0" id="js-video"></iframe>
+				<p id="detail">Search Movie</p>
+				<!-- movie displays here -->
+			</main>
+		</div>
+		<script type="module" src="../js/movie.js"></script>
+	</body>
+</html>
